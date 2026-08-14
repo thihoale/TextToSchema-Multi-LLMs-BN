@@ -671,7 +671,8 @@ def _bert_predict_proba(e1, e2, x_text, x_dep, x_type, x_cooccur):
 
 def compute_relation_probability(e1, e2, description, processed_data, bias=None, weight=None):
     x_text    = compute_x_text(description, processed_data)
-    x_dep     = compute_x_dep(description, e1, e2)
+    context = get_pair_context(processed_data, e1, e2)
+    x_dep     = compute_x_dep(context, e1, e2) if context else 0.0
     x_type    = compute_x_type(e1, e2)
     x_cooccur = compute_x_cooccur(processed_data, e1, e2)
 
